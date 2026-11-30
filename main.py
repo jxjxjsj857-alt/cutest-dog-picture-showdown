@@ -5,7 +5,8 @@ Writes the pre-generated cute dog picture to /output/entry.png.
 
 Standard library only: the grading sandbox has no third-party packages
 (the scorer environment does not provide Pillow), so the picture is
-shipped pre-computed as dog.png and copied verbatim.
+shipped pre-computed as dog.png and copied verbatim. Before copying,
+the file is checked to be a real PNG and its dimensions are reported.
 """
 
 import os
@@ -14,6 +15,11 @@ import struct
 import sys
 
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SOURCE = os.path.join(HERE, "dog.png")
+OUTPUT_DIR = "/output"
+OUTPUT = os.path.join(OUTPUT_DIR, "entry.png")
 
 
 def read_png_dimensions(path):
@@ -39,19 +45,6 @@ def main():
     shutil.copyfile(SOURCE, OUTPUT)
     size = os.path.getsize(OUTPUT)
     print("Wrote %s (%d bytes, %dx%d)" % (OUTPUT, size, dims[0], dims[1]))
-    return 0
-
-HERE = os.path.dirname(os.path.abspath(__file__))
-SOURCE = os.path.join(HERE, "dog.png")
-OUTPUT_DIR = "/output"
-OUTPUT = os.path.join(OUTPUT_DIR, "entry.png")
-
-
-def main():
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-    shutil.copyfile(SOURCE, OUTPUT)
-    size = os.path.getsize(OUTPUT)
-    print("Wrote %s (%d bytes)" % (OUTPUT, size))
     return 0
 
 
